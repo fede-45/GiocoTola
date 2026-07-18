@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Syrakopolis — Syracuse Quiz Board Game</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+
+  <div class="lang-toggle">
+    <button data-lang="it" class="active">IT</button>
+    <button data-lang="en">EN</button>
+  </div>
+
+  <!-- HOME -->
+  <section id="homeScreen" class="screen active">
+    <div class="hero-card hero-home"></div>
+    <p class="tagline" id="tagline"></p>
+    <button class="menu-btn primary" id="playBtn"></button>
+    <button class="menu-btn" id="rulesBtn"></button>
+    <button class="menu-btn" id="creditsBtn"></button>
+  </section>
+
+  <!-- SETUP -->
+  <section id="setupScreen" class="screen">
+    <div class="hero-card hero-ortigia"></div>
+    <h2 id="howManyPlayers"></h2>
+    <div class="player-count-row">
+      <button class="count-btn" data-count="2">2</button>
+      <button class="count-btn" data-count="3">3</button>
+      <button class="count-btn" data-count="4">4</button>
+    </div>
+    <button class="menu-btn primary" id="startGameBtn"></button>
+    <button class="menu-btn" id="setupBackBtn"></button>
+  </section>
+
+  <!-- GAME -->
+  <section id="gameScreen" class="screen game-screen">
+    <div class="game-topbar">
+      <button class="icon-btn" id="soundToggleBtn" title="Sound">&#x1F50A;</button>
+      <button class="pill-btn" id="backToMenuBtn"></button>
+    </div>
+    <div class="game-layout">
+      <aside class="side-panel">
+        <div class="score-list" id="scoreList"></div>
+        <div class="win-target" id="winTarget"></div>
+        <div class="dice-zone">
+          <div class="die" id="die"><span id="dieFace">&#x1F3B2;</span></div>
+          <button class="roll-btn" id="rollBtn"></button>
+        </div>
+        <div class="status-line" id="statusLine"></div>
+      </aside>
+      <div class="board-wrap">
+        <div class="board" id="board"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WINNER -->
+  <section id="winnerScreen" class="screen">
+    <div class="hero-card hero-ortigia hero-small"></div>
+    <div class="logo-badge" style="margin-bottom:14px;">SYRAKOPOLIS</div>
+    <div class="winner-name" id="winnerName"></div>
+    <div id="winnerSub" style="color:#fff;margin-bottom:14px;"></div>
+    <h3 id="finalScoresTitle" style="color:#fff"></h3>
+    <ul class="final-scores" id="finalScores"></ul>
+    <button class="menu-btn primary" id="newGameBtn" style="margin-top:16px;"></button>
+    <button class="menu-btn" id="mainMenuBtn"></button>
+  </section>
+
+</div>
+
+<!-- RULES MODAL -->
+<div class="modal-backdrop" id="rulesBackdrop">
+  <div class="panel">
+    <h2 id="rulesTitle"></h2>
+    <ul id="rulesList"></ul>
+    <div class="modal-actions"><button id="rulesClose"></button></div>
+  </div>
+</div>
+
+<!-- CREDITS MODAL -->
+<div class="modal-backdrop" id="creditsBackdrop">
+  <div class="panel">
+    <h2 id="creditsTitle"></h2>
+    <p id="creditsBody"></p>
+    <div class="modal-actions"><button id="creditsClose"></button></div>
+  </div>
+</div>
+
+<!-- TILE INFO MODAL -->
+<div class="modal-backdrop" id="infoBackdrop">
+  <div class="modal-card info-card">
+    <div class="info-photo" id="infoPhoto"></div>
+    <h3 id="infoName"></h3>
+    <p id="infoDesc"></p>
+    <div class="modal-actions"><button id="infoClose"></button></div>
+  </div>
+</div>
+
+<!-- QUIZ MODAL -->
+<div class="modal-backdrop" id="quizBackdrop">
+  <div class="modal-card">
+    <div class="quiz-photo" id="quizPhoto"></div>
+    <div class="tile-tag" id="quizTag"></div>
+    <h3 id="quizQuestion"></h3>
+    <div id="quizAnswers"></div>
+    <div class="explanation" id="quizExplanation" style="display:none;"></div>
+    <div class="modal-actions">
+      <button id="quizContinueBtn" style="display:none;"></button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
